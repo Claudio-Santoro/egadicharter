@@ -35,6 +35,10 @@ export function classifica({ onda, vento, raffiche, pioggia }: Valori): Stato {
   return 'sconsigliato'
 }
 
+/** Etichetta da mostrare: 'pioggia' se il mare andrebbe bene e a bocciare il giorno è solo la pioggia. */
+export const etichetta = (g: Giorno): Stato | 'pioggia' =>
+  g.stato === 'sconsigliato' && classifica({ ...g, pioggia: 0 }) !== 'sconsigliato' ? 'pioggia' : g.stato
+
 /** null finché non arrivano (o se falliscono: il finale mostra la versione statica) */
 export function usePrevisioni() {
   const [giorni, setGiorni] = useState<Giorno[] | null>(null)

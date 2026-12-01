@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { site, waLink } from '../data/site'
 import { LOCALE, useLang, useT } from '../i18n'
-import { usePrevisioni } from '../data/meteo'
+import { etichetta, usePrevisioni } from '../data/meteo'
 import Button from './Button'
 import styles from './FinalCta.module.css'
 
@@ -61,7 +61,7 @@ export default function FinalCta() {
   const { finale: t, comune } = useT()
   const locale = LOCALE[useLang()]
   const domani = giorni?.[1]
-  const titolo = domani ? t.titoloMeteo[domani.stato] : t.titolo
+  const titolo = domani ? t.titoloMeteo[etichetta(domani)] : t.titolo
 
   return (
     <section className={styles.finale} id="contatti" ref={sezione}>
@@ -89,7 +89,7 @@ export default function FinalCta() {
                     </span>
                     <span className={styles.stato}>
                       <svg viewBox="0 0 24 24" aria-hidden="true">{ICONA[g.stato]}</svg>
-                      {t.etichetta[g.stato]}
+                      {t.etichetta[etichetta(g)]}
                     </span>
                     <span className={styles.valori}>
                       {g.onda != null && (
