@@ -1,6 +1,7 @@
 .cornice {
   position: relative;
   aspect-ratio: var(--ratio, 4 / 3);
+  max-height: var(--alto-max, none);
   border-radius: var(--raggio, var(--r));
   overflow: hidden;
   background: var(--blu);

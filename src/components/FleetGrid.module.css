@@ -69,6 +69,8 @@
     --ratio: 5 / 4;
     --maschera: none; /* su desktop niente sfumatura */
     --comandi-dx: 0px;
+    /* foto e frecce stanno insieme nello schermo: tolti testata (74px), comandi (58px) e un po' d'aria */
+    --alto-max: calc(100svh - 74px - 58px - 40px);
     margin-right: 0;
   }
 

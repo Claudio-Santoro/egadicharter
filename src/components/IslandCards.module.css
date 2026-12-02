@@ -109,7 +109,11 @@
     font-size: min(18cqi, 8rem);
   }
 
+  /* centrato nel suo video, uguale per entrambe le isole */
+  .nome,
   .isola + .isola .nome {
-    left: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
   }
 }
