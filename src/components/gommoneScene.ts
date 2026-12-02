@@ -97,21 +97,13 @@ float noise(vec2 p) {
 }
 float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.1 + 3.1) * 0.3 + noise(p * 4.3 + 7.7) * 0.15; }
 
-// la sfumatura ovale a sinistra, stessi valori del CSS: radial-gradient(ellipse 80% 72% at 80% 50%, ...)
-float ovale(vec2 uv) {
-  float d = length((uv - vec2(0.8, 0.5)) / vec2(0.8, 0.72));
-  if (d <= 0.84) return 1.0;
-  if (d >= 1.0) return 0.0;
-  float s[9] = float[9](1.0, 0.96, 0.85, 0.68, 0.5, 0.32, 0.15, 0.04, 0.0);
-  float f = (d - 0.84) / 0.02;
-  int i = int(floor(f));
-  return mix(s[i], s[i + 1], fract(f));
-}
-
 void main() {
   vec2 px = vec2(vUv.x, 1.0 - vUv.y) * uCornice;
   vec2 uv = vec2((px.x - uFotoSx) / uFotoW, px.y / uCornice.y);
-  if (uv.x < 0.0 || uv.x > 1.0) { gl_FragColor = vec4(0.0); return; }
+  // il mare arriva fino ai bordi della cornice: dove la foto finisce prima (su desktop, a sinistra) continua
+  // specchiata, così non c'è una riga. La barca resta sulle coordinate vere (fuori dalla foto è trasparente)
+  vec2 q0 = uv;
+  uv.x = uv.x < 0.0 ? -uv.x : (uv.x > 1.0 ? 2.0 - uv.x : uv.x);
 
   // pendenza dell'acqua -> rifrazione del fondale e riflessi sulle creste
   float hx = texture2D(uSim, uv + vec2(uSimTexel.x, 0.0)).r - texture2D(uSim, uv - vec2(uSimTexel.x, 0.0)).r;
@@ -128,7 +120,7 @@ void main() {
   col += vec3(1.0, 0.99, 0.95) * pow(max(luce, 0.0), 60.0) * 0.35 * smoothstep(0.004, 0.02, length(g));
 
   // tutto ciò che viaggia con il gommone
-  vec2 q = uv - vec2(uBarca, 0.0);
+  vec2 q = q0 - vec2(uBarca, 0.0);
   float t = uTempo;
   // dondolio: pochi decimi di grado attorno al centro, un filo di più quando corre
   float ang = (sin(t * 0.9) * 0.0018 + sin(t * 2.3) * 0.0009 * uVel);
@@ -159,8 +151,7 @@ void main() {
   vec4 b = texture2D(uGommone, qb);
   col = mix(col, b.rgb, b.a);
 
-  float a = ovale(uv);
-  gl_FragColor = vec4(col * a, a);
+  gl_FragColor = vec4(col, 1.0);
 }
 `
 
