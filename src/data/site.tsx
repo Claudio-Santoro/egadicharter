@@ -20,6 +20,12 @@ export const site = {
   mappaSrc: 'https://www.google.com/maps?q=Nautica+Cordaro+Porticciolo+Salinagrande+TP&output=embed',
   mappaLink: 'https://maps.app.goo.gl/imVeZpXmcvMM6P3Q6',
   chiSiamoImmagine: '/images/chi-siamo.jpg',
+  // livelli della scena WebGL di Chi siamo, ricavati dalla foto con scripts/gommone-asset.py
+  chiSiamoScena: {
+    mare: '/images/chi-siamo-mare.webp',
+    gommone: '/images/chi-siamo-gommone.webp',
+    fx: '/images/chi-siamo-fx.png',
+  },
 
   // le etichette sono in t.nav[key]
   nav: [
