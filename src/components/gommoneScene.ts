@@ -52,6 +52,11 @@ void main() {
   float n = texture2D(uPrima, uv + vec2(uTexel.x, 0.0)).r + texture2D(uPrima, uv - vec2(uTexel.x, 0.0)).r
           + texture2D(uPrima, uv + vec2(0.0, uTexel.y)).r + texture2D(uPrima, uv - vec2(0.0, uTexel.y)).r;
   float h = (n * 0.5 - c.g) * 0.986;
+  // ai bordi l'acqua assorbe le onde (fascia che smorza sempre di più verso il bordo): senza, il bordo fa da
+  // parete e le onde tornano indietro. Restano solo quelle che partono dal gommone
+  float dBordo = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
+  float spugna = smoothstep(0.0, 0.18, dBordo);
+  h *= mix(0.82, 1.0, spugna * spugna);
 
   // lo scafo spinge: quanto acqua occupa ora meno quanto ne occupava prima (con la crociera finta da fermo)
   vec2 q = uv - vec2(uBarca, 0.0);
